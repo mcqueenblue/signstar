@@ -1,0 +1,26 @@
+{
+  "miniapp": {
+    "version": "1",
+    "name": "SignStar Landing Hub",
+    "iconUrl": "https://usdozf7pplhxfvrl.public.blob.vercel-storage.com/thumbnail_4dee290d-82cf-4566-b7eb-ee3ad5f1820d-VPm5YqyYmB8tqk6JdrvQrTF3p9rMoW",
+    "homeUrl": "https://college-step-165.app.ohara.ai",
+    "imageUrl": "https://usdozf7pplhxfvrl.public.blob.vercel-storage.com/thumbnail_4dee290d-82cf-4566-b7eb-ee3ad5f1820d-VPm5YqyYmB8tqk6JdrvQrTF3p9rMoW",
+    "buttonTitle": "Open with Ohara",
+    "splashImageUrl": "https://usdozf7pplhxfvrl.public.blob.vercel-storage.com/farcaster/splash_images/splash_image1.svg",
+    "splashBackgroundColor": "#ffffff",
+    "tags": [
+      "ohara",
+      "mini-app",
+      "base",
+      "farcaster"
+    ],
+    "primaryCategory": "entertainment",
+    "ogTitle": "SignStar Landing Hub",
+    "ogImageUrl": "https://usdozf7pplhxfvrl.public.blob.vercel-storage.com/thumbnail_4dee290d-82cf-4566-b7eb-ee3ad5f1820d-VPm5YqyYmB8tqk6JdrvQrTF3p9rMoW"
+  },
+  "baseBuilder": {
+    "allowedAddresses": [
+      ""
+    ]
+  }
+}
