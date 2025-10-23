@@ -32,7 +32,7 @@ export default function StarDashboardPage() {
                   Dashboard
                 </Button>
               </Link>
-              <Link href="/star/requests">
+              <Link href="/star/request">
                 <Button variant="ghost" className="text-black relative">
                   Requests
                   {pendingRequests > 0 && (
@@ -158,7 +158,7 @@ export default function StarDashboardPage() {
               </p>
             </CardHeader>
             <CardContent>
-              <Link href="/star/requests">
+              <Link href="/star/request">
                 <Button className="w-full py-6 text-lg bg-purple-600 hover:bg-purple-700">
                   View All Requests
                 </Button>

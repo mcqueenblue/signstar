@@ -41,7 +41,7 @@ export default function StarSettingsPage() {
                   Dashboard
                 </Button>
               </Link>
-              <Link href="/star/requests">
+              <Link href="/star/request">
                 <Button variant="ghost" className="text-black">
                   Requests
                 </Button>

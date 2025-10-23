@@ -32,7 +32,7 @@ export default function CollectionPage() {
                   My Collection
                 </Button>
               </Link>
-              <Link href="/fan/requests">
+              <Link href="/fan/request">
                 <Button variant="ghost" className="text-black">
                   My Requests
                 </Button>

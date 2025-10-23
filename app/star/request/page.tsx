@@ -77,7 +77,7 @@ export default function StarRequestsPage() {
                   Dashboard
                 </Button>
               </Link>
-              <Link href="/star/requests">
+              <Link href="/star/request">
                 <Button
                   variant="default"
                   className="bg-purple-600 hover:bg-purple-700 relative"

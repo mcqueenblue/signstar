@@ -5,11 +5,17 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
-import { ArrowLeft, Star, TrendingUp } from "lucide-react";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogFooter,
+} from "@/components/ui/dialog";
+import { ArrowLeft, Star, TrendingUp, CheckCircle, X } from "lucide-react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { mockStars } from "@/data/mockData";
-import { toast } from "sonner";
 
 export default function StarProfilePage() {
   const params = useParams();
@@ -19,6 +25,7 @@ export default function StarProfilePage() {
 
   const [message, setMessage] = useState<string>("");
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
+  const [showSuccessDialog, setShowSuccessDialog] = useState<boolean>(false);
 
   if (!star) {
     return (
@@ -37,7 +44,6 @@ export default function StarProfilePage() {
 
   const handleSubmitRequest = async (): Promise<void> => {
     if (!message.trim()) {
-      toast.error("Please write a message for your signature request");
       return;
     }
 
@@ -46,16 +52,18 @@ export default function StarProfilePage() {
     // Simulate API call
     await new Promise((resolve) => setTimeout(resolve, 1500));
 
-    toast.success(
-      "Request sent successfully! Check your requests page for updates."
-    );
-    setMessage("");
     setIsSubmitting(false);
+    setShowSuccessDialog(true);
+  };
 
-    // Redirect to requests page
-    setTimeout(() => {
-      router.push("/fan/requests");
-    }, 2000);
+  const handleCloseDialog = (): void => {
+    setShowSuccessDialog(false);
+    setMessage("");
+  };
+
+  const handleGoToRequests = (): void => {
+    setShowSuccessDialog(false);
+    router.push("/fan/request");
   };
 
   return (
@@ -78,7 +86,7 @@ export default function StarProfilePage() {
                   My Collection
                 </Button>
               </Link>
-              <Link href="/fan/requests">
+              <Link href="/fan/request">
                 <Button variant="ghost" className="text-black">
                   My Requests
                 </Button>
@@ -234,6 +242,46 @@ export default function StarProfilePage() {
           </div>
         </div>
       </div>
+
+      {/* Success Dialog */}
+      <Dialog open={showSuccessDialog} onOpenChange={setShowSuccessDialog}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2 text-2xl text-center justify-center">
+              <CheckCircle className="h-8 w-8 text-green-500" />
+              Request Sent Successfully!
+            </DialogTitle>
+          </DialogHeader>
+          <div className="py-6 text-center">
+            <p className="text-lg text-gray-600 mb-4">
+              Your signature request has been sent to{" "}
+              <span className="font-semibold text-purple-600">
+                {star?.name}
+              </span>
+            </p>
+            <p className="text-sm text-gray-500">
+              You'll be notified when they review and create your signature.
+              Check your requests page for updates.
+            </p>
+          </div>
+          <DialogFooter className="flex flex-col sm:flex-row gap-2 sm:gap-0">
+            <Button
+              variant="outline"
+              onClick={handleCloseDialog}
+              className="w-full sm:w-auto"
+            >
+              <X className="mr-2 h-4 w-4" />
+              Close
+            </Button>
+            <Button
+              onClick={handleGoToRequests}
+              className="w-full sm:w-auto bg-purple-600 hover:bg-purple-700"
+            >
+              Go to My Requests
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

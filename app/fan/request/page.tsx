@@ -51,7 +51,7 @@ export default function RequestsPage() {
                   My Collection
                 </Button>
               </Link>
-              <Link href="/fan/requests">
+              <Link href="/fan/request">
                 <Button
                   variant="default"
                   className="bg-purple-600 hover:bg-purple-700"
